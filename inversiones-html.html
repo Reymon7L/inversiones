@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Inversiones · Argentina 2026</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --verde:#1D9E75;--verde-c:#E1F5EE;--verde-d:#0F6E56;
+  --amarillo:#BA7517;--amarillo-c:#FAEEDA;
+  --rojo:#A32D2D;--rojo-c:#FCEBEB;
+  --morado:#7F77DD;--morado-c:#EEEDFE;--morado-d:#3C3489;
+  --bg:#f5f4f0;--card:#fff;--surface:#f0efe9;
+  --text:#1a1a18;--muted:#6b6a65;--border:rgba(0,0,0,0.08);
+  --r:12px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:var(--card);border-bottom:0.5px solid var(--border);padding:1rem 1.25rem;position:sticky;top:0;z-index:100}
+header h1{font-size:18px;font-weight:700;letter-spacing:-.3px}
+header p{font-size:12px;color:var(--muted)}
+nav{display:flex;background:var(--card);border-bottom:0.5px solid var(--border);overflow-x:auto}
+nav button{flex:1;padding:10px 4px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;min-width:70px;transition:color .15s}
+nav button.active{color:var(--verde);border-bottom-color:var(--verde)}
+.container{max-width:640px;margin:0 auto;padding:1.25rem 1rem}
+.tab-content{display:none}.tab-content.active{display:block}
+.card{background:var(--card);border-radius:var(--r);border:0.5px solid var(--border);padding:1.25rem;margin-bottom:1.25rem}
+.card-title{font-size:15px;font-weight:600;margin-bottom:1rem}
+.hero{background:linear-gradient(135deg,#1D9E75,#0F6E56);border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem;color:#fff}
+.hero h2{font-size:22px;font-weight:700;margin-bottom:6px}
+.hero p{font-size:14px;opacity:.9;line-height:1.6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:500px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+.metric{background:var(--surface);border-radius:8px;padding:1rem;text-align:center}
+.metric .val{font-size:22px;font-weight:700}
+.metric .lbl{font-size:11px;color:var(--muted);margin-bottom:3px}
+.metric .sub{font-size:11px;color:var(--muted);margin-top:3px}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500;display:inline-block}
+.badge-low{background:var(--verde-c);color:var(--verde-d)}
+.badge-med{background:var(--amarillo-c);color:#633806}
+.badge-hi{background:var(--rojo-c);color:var(--rojo)}
+.badge-liq-ok{background:var(--verde-c);color:var(--verde-d)}
+.badge-liq-no{background:var(--rojo-c);color:var(--rojo)}
+input[type=number],select{width:100%;padding:8px 10px;border-radius:8px;border:0.5px solid var(--border);background:var(--surface);font-size:14px;color:var(--text);outline:none;font-family:inherit}
+.input-wrap{display:flex;align-items:center;background:var(--surface);border-radius:8px;border:0.5px solid var(--border);padding:0 10px}
+.input-wrap span{color:var(--muted);margin-right:4px}
+.input-wrap input{border:none;background:transparent;padding:8px 0;font-size:15px;font-weight:500;color:var(--text);outline:none;width:100%;font-family:inherit}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.progress-bar{flex:1;height:8px;background:#f0efe9;border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .3s}
+.pct-label{font-size:18px;font-weight:700;min-width:44px}
+.quick-btn{background:var(--surface);border:none;border-radius:8px;padding:8px 10px;text-align:center;cursor:pointer;width:100%}
+.quick-btn .qval{font-size:16px;font-weight:700;color:var(--morado)}
+.quick-btn .qlbl{font-size:11px;color:var(--muted)}
+.quick-btn .qamt{font-size:12px;font-weight:500}
+.alert{border-radius:8px;padding:10px 14px;font-size:13px;margin-top:10px}
+.alert-warn{background:var(--amarillo-c);color:#633806}
+.alert-ok{background:var(--verde-c);color:var(--verde-d)}
+.alert-info{background:var(--rojo-c);color:var(--rojo)}
+.step{display:flex;gap:12px;margin-bottom:12px}
+.step-num{width:24px;height:24px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
+.step h4{font-size:13px;font-weight:600;margin-bottom:2px}
+.step p{font-size:12px;color:var(--muted);line-height:1.5}
+/* Filtros */
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.filtro-btn{padding:5px 12px;border-radius:20px;border:0.5px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;cursor:pointer;font-weight:400;transition:all .15s;font-family:inherit}
+.filtro-btn.active{border-color:var(--verde);background:var(--verde-c);color:var(--verde-d);font-weight:600}
+/* Instrumento card */
+.inst-card{background:var(--card);border-radius:var(--r);border:0.5px solid var(--border);padding:1.2rem;margin-bottom:10px}
+.inst-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.inst-left .emoji{font-size:22px;margin-bottom:2px}
+.inst-left .nombre{font-size:15px;font-weight:600}
+.inst-right .rate{font-size:22px;font-weight:700}
+.inst-right .rate-sub{font-size:11px;color:var(--muted);text-align:right}
+.inst-desc{font-size:13px;color:var(--muted);margin-bottom:10px}
+.inst-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.risk-dots{display:flex;gap:3px;align-items:center}
+.risk-dot{width:10px;height:10px;border-radius:2px;background:rgba(0,0,0,0.1)}
+.toggle-btn{width:100%;padding:6px;border-radius:8px;border:0.5px solid var(--border);background:var(--surface);font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit}
+.inst-detail{margin-top:12px;display:none}
+.inst-detail.open{display:block}
+.inst-body{font-size:13px;color:var(--text);margin-bottom:12px;line-height:1.6}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pros-cons h5{font-size:11px;font-weight:600;margin-bottom:4px}
+.pros-cons li{font-size:12px;color:var(--muted);margin-bottom:3px;list-style:none;padding-left:0}
+.como-box{background:var(--surface);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.como-box h5{font-size:11px;font-weight:600;margin-bottom:4px}
+.como-box p{font-size:12px;color:var(--muted);line-height:1.6}
+.inst-footer{font-size:11px;color:var(--muted)}
+/* Simulador */
+.sim-bars{display:flex;flex-direction:column;gap:4px}
+.sim-row{display:flex;align-items:center;gap:8px}
+.sim-label{font-size:11px;color:var(--muted);min-width:40px;text-align:right}
+.sim-bar-wrap{flex:1;position:relative;height:16px}
+.sim-bar-bg{position:absolute;left:0;top:2px;height:12px;background:#f0efe9;border-radius:3px}
+.sim-bar-fg{position:absolute;left:0;top:2px;height:12px;background:var(--verde);opacity:.7;border-radius:3px;transition:width .3s}
+.sim-val{font-size:11px;font-weight:600;color:var(--verde);min-width:90px;text-align:right}
+/* Comparativa */
+.comp-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.comp-emoji{font-size:20px;min-width:28px}
+.comp-info{flex:1}
+.comp-name{font-size:13px;font-weight:500}
+.comp-sub{font-size:11px;color:var(--muted)}
+.comp-right{text-align:right}
+.comp-total{font-size:15px;font-weight:700}
+.comp-real{font-size:10px}
+footer{text-align:center;padding:1rem;font-size:11px;color:var(--muted)}
+.disclaimer{background:var(--surface);border-radius:10px;padding:.9rem;font-size:12px;color:var(--muted);margin-top:1.25rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💸 Mis Inversiones</h1>
+  <p>Guía completa de inversión · Argentina 2026</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('inicio',this)">🏠 Inicio</button>
+  <button onclick="showTab('opciones',this)">📋 Opciones</button>
+  <button onclick="showTab('simulador',this)">📊 Simular</button>
+  <button onclick="showTab('comparar',this)">⚖️ Comparar</button>
+</nav>
+
+<!-- ═══════════ TAB: INICIO ═══════════ -->
+<div class="container">
+<div id="tab-inicio" class="tab-content active">
+
+  <div class="hero">
+    <h2>Hola 👋</h2>
+    <p>Esta guía te muestra <strong>todas las opciones disponibles</strong> en Argentina, desde las más seguras hasta las más arriesgadas. Cada una tiene su lugar según tus objetivos.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="metric" style="background:var(--verde-c)">
+      <div class="val" style="color:var(--verde)">4</div>
+      <div class="lbl" style="color:var(--verde-d);font-weight:600">Riesgo bajo</div>
+      <div class="sub">Plazo fijo, FCI MM, UVA, Dólar</div>
+    </div>
+    <div class="metric" style="background:var(--amarillo-c)">
+      <div class="val" style="color:var(--amarillo)">3</div>
+      <div class="lbl" style="color:#633806;font-weight:600">Riesgo medio</div>
+      <div class="sub">ON, Bonos CER, FCI Mixto</div>
+    </div>
+    <div class="metric" style="background:var(--rojo-c)">
+      <div class="val" style="color:var(--rojo)">2</div>
+      <div class="lbl" style="color:var(--rojo);font-weight:600">Riesgo alto</div>
+      <div class="sub">CEDEARs, Acciones AR</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧭 ¿Por dónde empezar?</div>
+    <div class="step">
+      <div class="step-num" style="background:var(--verde)">1</div>
+      <div><h4>Fondo de emergencia primero</h4><p>Antes de invertir en nada arriesgado, tené 3 meses de gastos en algo líquido (FCI Money Market). Eso es tu red de seguridad.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--verde)">2</div>
+      <div><h4>Lo que no necesitás en 30 días → Plazo Fijo</h4><p>Si podés inmovilizar plata, el plazo fijo rinde un poco más. Se arma en el homebanking en 2 minutos.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--amarillo)">3</div>
+      <div><h4>¿Querés ganar más? → Opciones medias</h4><p>Las Obligaciones Negociables y los Bonos CER son el siguiente paso natural para más rendimiento sin volverse loca.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background:var(--rojo)">4</div>
+      <div><h4>Solo si te animás → Riesgo alto</h4><p>CEDEARs y acciones tienen mayor potencial pero podés perder plata en el corto plazo. Solo con lo que no necesitás en 1-2 años.</p></div>
+    </div>
+  </div>
+
+  <!-- Calculadora en inicio -->
+  <div class="card">
+    <div class="card-title">💰 ¿Cuánto debería invertir por mes?</div>
+    <div class="grid2" style="margin-bottom:1rem">
+      <div>
+        <label>Mi sueldo neto mensual</label>
+        <div class="input-wrap"><span>$</span><input type="number" id="s0" placeholder="0" oninput="calcPct()"></div>
+      </div>
+      <div>
+        <label>Cuánto quiero invertir</label>
+        <div class="input-wrap"><span>$</span><input type="number" id="a0" placeholder="0" oninput="calcPct()"></div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="pf0" style="width:0%;background:var(--amarillo)"></div></div>
+      <div class="pct-label" id="pl0">0%</div>
+    </div>
+    <div class="grid3">
+      <button class="quick-btn" onclick="setQuick(0,10)"><div class="qval">10%</div><div class="qlbl">Mínimo</div><div class="qamt" id="q0-10">= $0</div></button>
+      <button class="quick-btn" onclick="setQuick(0,20)"><div class="qval">20%</div><div class="qlbl">Buen ahorro</div><div class="qamt" id="q0-20">= $0</div></button>
+      <button class="quick-btn" onclick="setQuick(0,30)"><div class="qval">30%</div><div class="qlbl">Agresivo</div><div class="qamt" id="q0-30">= $0</div></button>
+    </div>
+    <div id="alert0"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════ TAB: OPCIONES ═══════════ -->
+<div id="tab-opciones" class="tab-content">
+  <div class="filtros">
+    <button class="filtro-btn active" onclick="filtrar('todos',this)">Todos</button>
+    <button class="filtro-btn" onclick="filtrar('bajo',this)">🟢 Bajo riesgo</button>
+    <button class="filtro-btn" onclick="filtrar('medio',this)">🟡 Medio riesgo</button>
+    <button class="filtro-btn" onclick="filtrar('alto',this)">🔴 Alto riesgo</button>
+  </div>
+  <div id="inst-list"></div>
+  <div class="disclaimer">⚠️ Esta información es educativa, no es asesoramiento financiero. Los rendimientos históricos no garantizan resultados futuros. Verificá tasas vigentes antes de invertir.</div>
+</div>
+
+<!-- ═══════════ TAB: SIMULADOR ═══════════ -->
+<div id="tab-simulador" class="tab-content">
+  <div class="card">
+    <div class="card-title">💰 ¿Cuánto invertir por mes?</div>
+    <div class="grid2" style="margin-bottom:1rem">
+      <div><label>Mi sueldo neto mensual</label><div class="input-wrap"><span>$</span><input type="number" id="s1" placeholder="0" oninput="syncSueldo(1)"></div></div>
+      <div><label>Cuánto quiero invertir</label><div class="input-wrap"><span>$</span><input type="number" id="a1" placeholder="0" oninput="simular()"></div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="pf1" style="width:0%;background:var(--amarillo)"></div></div>
+      <div class="pct-label" id="pl1">0%</div>
+    </div>
+    <div class="grid3"><button class="quick-btn" onclick="setQuick(1,10)"><div class="qval">10%</div><div class="qlbl">Mínimo</div><div class="qamt" id="q1-10">= $0</div></button><button class="quick-btn" onclick="setQuick(1,20)"><div class="qval">20%</div><div class="qlbl">Buen ahorro</div><div class="qamt" id="q1-20">= $0</div></button><button class="quick-btn" onclick="setQuick(1,30)"><div class="qval">30%</div><div class="qlbl">Agresivo</div><div class="qamt" id="q1-30">= $0</div></button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Simulador de crecimiento</div>
+    <div class="grid2" style="margin-bottom:1rem">
+      <div>
+        <label>Instrumento</label>
+        <select id="sim-inst" onchange="simular()">
+          <option value="2.05">🏦 Plazo Fijo (~2.05%/mes)</option>
+          <option value="2.0" selected>💼 FCI Money Market (~2%/mes)</option>
+          <option value="2.48">📈 Plazo Fijo UVA (~2.48%/mes)</option>
+          <option value="0.58">📋 ON en USD (~0.58%/mes USD)</option>
+          <option value="3.15">📜 Bonos CER (~3.15%/mes)</option>
+          <option value="2.8">🧩 FCI Renta Fija (~2.8%/mes)</option>
+          <option value="3.5">🌎 CEDEARs (est. ~3.5%/mes)</option>
+          <option value="5.0">🇦🇷 Acciones AR (est. ~5%/mes)</option>
+        </select>
+      </div>
+      <div>
+        <label>Horizonte de tiempo</label>
+        <select id="sim-meses" onchange="simular()">
+          <option value="3">3 meses</option>
+          <option value="6">6 meses</option>
+          <option value="12" selected>1 año</option>
+          <option value="24">2 años</option>
+          <option value="36">3 años</option>
+        </select>
+      </div>
+    </div>
+    <div id="sim-warning" class="alert alert-warn" style="display:none;margin-bottom:1rem">⚠️ Este instrumento tiene rendimiento variable. La simulación usa un promedio estimado histórico y no garantiza resultados futuros.</div>
+    <div id="sim-output"><p style="text-align:center;color:var(--muted);padding:2rem;font-size:14px">Completá el monto a invertir por mes para ver la simulación</p></div>
+  </div>
+</div>
+
+<!-- ═══════════ TAB: COMPARAR ═══════════ -->
+<div id="tab-comparar" class="tab-content">
+  <div class="card">
+    <div class="card-title">💰 ¿Cuánto invertir por mes?</div>
+    <div class="grid2" style="margin-bottom:1rem">
+      <div><label>Mi sueldo neto mensual</label><div class="input-wrap"><span>$</span><input type="number" id="s2" placeholder="0" oninput="syncSueldo(2)"></div></div>
+      <div><label>Monto a invertir hoy</label><div class="input-wrap"><span>$</span><input type="number" id="a2" placeholder="500000" oninput="comparar()"></div></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="pf2" style="width:0%;background:var(--amarillo)"></div></div>
+      <div class="pct-label" id="pl2">0%</div>
+    </div>
+    <div class="grid3"><button class="quick-btn" onclick="setQuick(2,10)"><div class="qval">10%</div><div class="qlbl">Mínimo</div><div class="qamt" id="q2-10">= $0</div></button><button class="quick-btn" onclick="setQuick(2,20)"><div class="qval">20%</div><div class="qlbl">Buen ahorro</div><div class="qamt" id="q2-20">= $0</div></button><button class="quick-btn" onclick="setQuick(2,30)"><div class="qval">30%</div><div class="qlbl">Agresivo</div><div class="qamt" id="q2-30">= $0</div></button></div>
+  </div>
+  <div class="card">
+    <div class="card-title">⚖️ Comparativa a 1 mes</div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:1rem">Si invertís ese monto hoy, en 30 días tendrías...</p>
+    <div id="comp-output"></div>
+    <div class="disclaimer" style="margin-top:10px">⚠️ Inflación estimada 2.4% mensual · Tasas al 16/03/2026 · Rendimientos variables son estimaciones históricas.</div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>Datos al 16/03/2026 · Con ❤️ para que tu plata trabaje por vos</footer>
+
+<script>
+const INFLACION = 2.4;
+
+const instrumentos = [
+  { id:"plazo_fijo", nivel:"bajo", emoji:"🏦", nombre:"Plazo Fijo", tasa:2.05, riesgo:1, liqOk:false, liqLabel:"Baja (30 días mínimo)",
+    desc:"El clásico. Depositás en el banco y ganás interés fijo.", largo:"Es la inversión más conocida de Argentina. Depositás tu plata en el banco por 30 días (mínimo) y al vencimiento te devuelven el capital más los intereses. Podés hacerlo desde el homebanking, ¡sin ir a ningún lado!",
+    pros:["Muy seguro, garantizado por el Estado hasta $25M","Sabés exactamente cuánto vas a ganar desde el día 1","Fácil de hacer desde el homebanking"],
+    cons:["No podés sacar el dinero antes de los 30 días","La tasa está levemente por debajo de la inflación","Si lo renovás automático, podés perder una tasa mejor"],
+    como:"Entrá al homebanking de tu banco → buscá 'Plazo Fijo' → elegí el monto y plazo → confirmá.", donde:"Cualquier banco (Nación, BBVA, Galicia, Santander...)", tasa_ref:"~25% TNA (2.05% mensual)", variable:false },
+  { id:"fci_mm", nivel:"bajo", emoji:"💼", nombre:"FCI Money Market", tasa:2.0, riesgo:1, liqOk:true, liqLabel:"Alta (retiro inmediato)",
+    desc:"Como un plazo fijo, pero podés sacar la plata cuando quieras.", largo:"Un Fondo Común de Inversión (FCI) Money Market invierte tu plata en plazos fijos y cauciones de los mejores bancos. Rinde similar al plazo fijo pero podés retirar tu dinero en el mismo día. Ideal para el dinero que necesitás tener disponible.",
+    pros:["Podés retirar tu plata en el mismo día (T+0)","Rinde todos los días, incluso fines de semana","Podés entrar con muy poco dinero (desde $1.000)"],
+    cons:["Rinde levemente menos que el plazo fijo","No tiene garantía del Estado (aunque es muy seguro)","Requiere abrir cuenta en una app de inversiones"],
+    como:"Descargá Mercado Pago, Naranja X, Personal Pay o Ualá → suscribite al fondo money market → transferí dinero.", donde:"Mercado Pago, Naranja X, Personal Pay, Ualá, Balanz, IOL", tasa_ref:"~24% TNA (2.0% mensual)", variable:false },
+  { id:"pf_uva", nivel:"bajo", emoji:"📈", nombre:"Plazo Fijo UVA", tasa:2.48, riesgo:1, liqOk:false, liqLabel:"Baja (90 días mínimo)",
+    desc:"Se ajusta con la inflación. Tu plata no pierde valor.", largo:"El Plazo Fijo UVA ajusta el capital por inflación (CER) y además te paga una tasa extra del 1% anual. Así, si la inflación sube, tu inversión también sube. Es ideal para proteger los ahorros a mediano plazo.",
+    pros:["Tu ahorro no pierde contra la inflación","Garantizado por el Estado hasta $25M","Podés precancelar después de 30 días (con menor tasa)"],
+    cons:["Necesitás dejar la plata 90 días","Si la inflación baja mucho, puede rendir menos que el PF tradicional","Menos bancos lo ofrecen"],
+    como:"En el homebanking de tu banco buscá 'Plazo Fijo UVA' → elegí el monto → confirmá.", donde:"Banco Nación, Banco Ciudad, Galicia, BBVA", tasa_ref:"Inflación + 1% anual (~2.48% mensual estimado)", variable:false },
+  { id:"dolar", nivel:"bajo", emoji:"💵", nombre:"Dólar / Ahorro en USD", tasa:0, riesgo:2, liqOk:true, liqLabel:"Alta",
+    desc:"Comprar dólares para protegerse de la devaluación.", largo:"Guardar los ahorros en dólares es la estrategia más popular en Argentina. No generás interés, pero te cubrís si el peso se devalúa. Se puede comprar dólar oficial (hasta USD 200/mes) o dólar MEP a través de una app.",
+    pros:["Protección ante una posible devaluación del peso","Valor reconocido mundialmente","Podés comprar pequeñas cantidades cada mes"],
+    cons:["No genera intereses (la plata no crece sola)","Actualmente el peso le está ganando al dólar","Tiene límite de compra mensual en el oficial"],
+    como:"Dólar oficial: comprá hasta USD 200/mes desde tu homebanking. Dólar MEP: en apps como Balanz o IOL con tu CUIL.", donde:"Cualquier banco (oficial) o Balanz, IOL, Bull Market (MEP)", tasa_ref:"0% (cobertura de valor, no rendimiento)", variable:false },
+  { id:"on", nivel:"medio", emoji:"📋", nombre:"Obligaciones Negociables (ON)", tasa:0.58, riesgo:2, liqOk:true, liqLabel:"Media (mercado secundario)",
+    desc:"Prestás plata a una empresa grande y te pagan interés en dólares.", largo:"Las Obligaciones Negociables (ON) son bonos que emiten empresas privadas (como YPF, Pampa, Telecom) para financiarse. Vos les prestás plata y ellas te pagan un interés fijo en dólares. Son más seguras que las acciones y rinden más que el plazo fijo.",
+    pros:["Rendimiento en dólares (~6-8% anual en USD)","Empresas reconocidas con baja probabilidad de default","Flujo de pagos predecible (cupones periódicos)"],
+    cons:["Requiere cuenta comitente (es fácil de abrir)","El precio puede variar si necesitás vender antes del vencimiento","Monto mínimo puede ser mayor (desde ~$50.000)"],
+    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'Obligaciones Negociables' → elegí una ON de empresa conocida → comprá.", donde:"IOL invertironline, Balanz, Cocos, Criteria", tasa_ref:"~6-8% anual en USD (≈0.5-0.65% mensual en dólares)", variable:false },
+  { id:"cer", nivel:"medio", emoji:"📜", nombre:"Bonos CER / Lecaps", tasa:3.15, riesgo:3, liqOk:true, liqLabel:"Media (mercado secundario)",
+    desc:"Bonos del Estado que ajustan por inflación y suman tasa extra.", largo:"Los bonos CER son emitidos por el Estado Nacional y ajustan su capital por inflación (CER), más una tasa fija adicional. Ideal para protegerse de la inflación con un rendimiento un poco mayor al Plazo Fijo UVA. Las Lecaps son letras del Tesoro de corto plazo con tasa fija competitiva.",
+    pros:["Rendimiento real positivo sobre la inflación","Emitidos por el Estado Nacional","Liquidez en el mercado secundario"],
+    cons:["Riesgo soberano (si el Estado tiene problemas, puede haber retrasos)","El precio fluctúa según expectativas de inflación","Más complejo que un plazo fijo"],
+    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'Bonos CER' o 'TZXM6' → comprá desde pesos.", donde:"IOL invertironline, Balanz, Cocos, Criteria, Bull Market", tasa_ref:"Inflación + ~9% anual extra (~3.15% mensual estimado)", variable:false },
+  { id:"fci_rf", nivel:"medio", emoji:"🧩", nombre:"FCI Renta Fija / Mixto", tasa:2.8, riesgo:3, liqOk:true, liqLabel:"Media (T+1 o T+2)",
+    desc:"Un fondo que mezcla bonos y otros activos para ganar más.", largo:"Los FCI de Renta Fija invierten en una combinación de bonos, letras del Tesoro, obligaciones negociables y en algunos casos acciones. Es la versión 'manejada por expertos': vos ponés la plata y ellos deciden la mejor combinación. Retirás en 24-48hs.",
+    pros:["Profesionales manejan la cartera por vos","Diversificación automática en muchos activos","Podés arrancar con muy poco dinero"],
+    cons:["El rendimiento no está garantizado","Cobran comisión de administración anual (~1-2%)","Puede tener leve volatilidad en el valor de las cuotas"],
+    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá FCI de 'Renta Fija' o 'Mixto' → suscribite.", donde:"IOL invertironline, Balanz, Cocos, Allaria, Criteria", tasa_ref:"Variable: históricamente ~2-3.5% mensual en pesos", variable:false },
+  { id:"cedears", nivel:"alto", emoji:"🌎", nombre:"CEDEARs", tasa:3.5, riesgo:4, liqOk:true, liqLabel:"Alta (mercado bursátil)",
+    desc:"Invertís en Apple, Google, Amazon o el S&P 500 desde Argentina.", largo:"Los CEDEARs son certificados que representan acciones de empresas extranjeras (Apple, Google, Tesla, Amazon, etc.) o ETFs como el S&P 500. Se compran con pesos en el mercado local pero siguen el precio de esas acciones en dólares. Ideales para dolarizarse e invertir en el mercado global.",
+    pros:["Acceso al mercado global desde Argentina","Protección cambiaria: si sube el dólar, también sube el CEDEAR","Empresas líderes mundiales con historial comprobado"],
+    cons:["El precio sube y baja: podés perder dinero en el corto plazo","Requiere cuenta comitente y algo de paciencia","Volatilidad según mercados internacionales"],
+    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'CEDEARs' → elegí SPY (S&P 500), AAPL (Apple), MSFT (Microsoft) → comprá.", donde:"IOL invertironline, Balanz, Cocos, Criteria, Bull Market", tasa_ref:"Variable: S&P 500 históricamente +10% anual en USD (puede bajar)", variable:true },
+  { id:"acciones", nivel:"alto", emoji:"🇦🇷", nombre:"Acciones Argentinas", tasa:5.0, riesgo:5, liqOk:true, liqLabel:"Alta (mercado bursátil)",
+    desc:"Acciones de YPF, Banco Galicia, Pampa Energía, etc.", largo:"Invertís en empresas argentinas que cotizan en bolsa: YPF, Pampa Energía, Banco Galicia, Ternium, etc. El Merval (índice de acciones argentinas) tuvo años de grandes rendimientos, pero también caídas fuertes. Es la inversión de mayor potencial y mayor riesgo.",
+    pros:["Potencial de rendimiento muy alto en pesos y dólares","El Merval acumuló +18% en USD en 2025 (portafolio agresivo)","Se puede arrancar con montos bajos"],
+    cons:["Podés perder una parte importante del capital","Alta volatilidad: en un mal día puede bajar 5-10%","Requiere seguimiento y algo de conocimiento del mercado"],
+    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'Acciones' → elegí empresas o un FCI de renta variable para que lo manejen expertos.", donde:"IOL invertironline, Balanz, Cocos, Bull Market, SBS", tasa_ref:"Variable: alto potencial, alto riesgo de pérdida", variable:true },
+];
+
+const nivelColor = { bajo:"#1D9E75", medio:"#BA7517", alto:"#A32D2D" };
+const nivelBg    = { bajo:"#E1F5EE",  medio:"#FAEEDA",  alto:"#FCEBEB"  };
+const nivelTxt   = { bajo:"#0F6E56",  medio:"#633806",  alto:"#A32D2D"  };
+const nivelLabel = { bajo:"Riesgo bajo", medio:"Riesgo medio", alto:"Riesgo alto" };
+const dotColors  = ["#1D9E75","#1D9E75","#BA7517","#E24B4A","#A32D2D"];
+
+function fmt(n){ return Math.round(n).toLocaleString("es-AR"); }
+
+// ── Calculadora genérica ──
+function calcGen(idx){
+  const s = +document.getElementById("s"+idx).value||0;
+  const a = +document.getElementById("a"+idx).value||0;
+  const pct = s>0 ? Math.round(a/s*100) : 0;
+  const pf = document.getElementById("pf"+idx);
+  const pl = document.getElementById("pl"+idx);
+  pf.style.width = Math.min(pct,100)+"%";
+  pf.style.background = pct>=20?"#1D9E75":pct>=10?"#7F77DD":"#BA7517";
+  pl.textContent = pct+"%";
+  [10,20,30].forEach(p=>{
+    const el = document.getElementById("q"+idx+"-"+p);
+    if(el) el.textContent = s>0?"= $"+fmt(s*p/100):"= $0";
+  });
+  const alEl = document.getElementById("alert"+idx);
+  if(alEl){
+    if(pct>0&&pct<10) alEl.innerHTML=`<div class="alert alert-warn">⚠️ Estás ahorrando menos del 10%. Intentá llegar a $${fmt(s*.1)}/mes.</div>`;
+    else if(pct>=20) alEl.innerHTML=`<div class="alert alert-ok">✅ ¡Muy bien! Estás ahorrando un porcentaje excelente.</div>`;
+    else alEl.innerHTML="";
+  }
+}
+function calcPct(){ calcGen(0); }
+function setQuick(idx,p){
+  const s = +document.getElementById("s"+idx).value||0;
+  if(!s) return;
+  const aEl = document.getElementById("a"+idx);
+  aEl.value = Math.round(s*p/100);
+  calcGen(idx);
+  if(idx===1) simular();
+  if(idx===2) comparar();
+}
+function syncSueldo(idx){ calcGen(idx); }
+
+// ── Filtro ──
+function filtrar(nivel, btn){
+  document.querySelectorAll(".filtro-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderInstrumentos(nivel);
+}
+
+function renderInstrumentos(filtro="todos"){
+  const list = document.getElementById("inst-list");
+  list.innerHTML="";
+  const filtered = filtro==="todos" ? instrumentos : instrumentos.filter(i=>i.nivel===filtro);
+  filtered.forEach(inst=>{
+    const col = nivelColor[inst.nivel];
+    const dots = Array.from({length:5},(_,i)=>`<div class="risk-dot" style="background:${i<inst.riesgo?dotColors[inst.riesgo-1]:"rgba(0,0,0,0.1)"}"></div>`).join("");
+    const rateDisplay = inst.id==="dolar"?"0%":(inst.id==="cedears"||inst.id==="acciones"?"Variable":`~${inst.tasa}%`);
+    const html=`<div class="inst-card" data-nivel="${inst.nivel}">
+      <div class="inst-head">
+        <div class="inst-left">
+          <div class="emoji">${inst.emoji}</div>
+          <div class="nombre">${inst.nombre}</div>
+          <span class="badge" style="background:${nivelBg[inst.nivel]};color:${nivelTxt[inst.nivel]}">${nivelLabel[inst.nivel]}</span>
+        </div>
+        <div class="inst-right">
+          <div class="rate" style="color:${col}">${rateDisplay}</div>
+          <div class="rate-sub">mensual${inst.variable?" (est.)":""}</div>
+        </div>
+      </div>
+      <div class="inst-desc">${inst.desc}</div>
+      <div class="inst-meta">
+        <div class="risk-dots">${dots}</div>
+        <span class="badge ${inst.liqOk?"badge-liq-ok":"badge-liq-no"}">${inst.liqLabel}</span>
+      </div>
+      <button class="toggle-btn" onclick="toggleDetail('${inst.id}',this)">▼ Ver más info</button>
+      <div class="inst-detail" id="detail-${inst.id}">
+        <div class="inst-body">${inst.largo}</div>
+        ${inst.nivel==="alto"?`<div class="alert alert-info" style="margin-bottom:12px">⚠️ <strong>Atención:</strong> Este instrumento puede generar pérdidas. Solo invertí lo que estés dispuesta a perder temporariamente.</div>`:""}
+        <div class="pros-cons">
+          <div><h5 style="color:var(--verde)">✅ A favor</h5>${inst.pros.map(p=>`<li>• ${p}</li>`).join("")}</div>
+          <div><h5 style="color:var(--rojo)">❌ En contra</h5>${inst.cons.map(c=>`<li>• ${c}</li>`).join("")}</div>
+        </div>
+        <div class="como-box"><h5>📱 Cómo hacerlo</h5><p>${inst.como}</p></div>
+        <div class="inst-footer">🏛️ Dónde: ${inst.donde}<br>📊 Tasa ref.: ${inst.tasa_ref}</div>
+      </div>
+    </div>`;
+    list.innerHTML+=html;
+  });
+}
+
+function toggleDetail(id, btn){
+  const el = document.getElementById("detail-"+id);
+  const open = el.classList.toggle("open");
+  btn.textContent = open ? "▲ Menos info" : "▼ Ver más info";
+}
+
+// ── Simulador ──
+function simular(){
+  const ahorro = +document.getElementById("a1").value||0;
+  const tasa = +document.getElementById("sim-inst").value/100;
+  const meses = +document.getElementById("sim-meses").value;
+  const inst = document.getElementById("sim-inst");
+  const selText = inst.options[inst.selectedIndex].text;
+  const isVariable = selText.includes("CEDEARs")||selText.includes("Acciones");
+  document.getElementById("sim-warning").style.display = isVariable?"block":"none";
+  const out = document.getElementById("sim-output");
+  if(!ahorro){ out.innerHTML=`<p style="text-align:center;color:var(--muted);padding:2rem;font-size:14px">Completá el monto a invertir por mes para ver la simulación</p>`; return; }
+  let capital=0;
+  const datos=[];
+  for(let m=1;m<=meses;m++){ capital=(capital+ahorro)*(1+tasa); datos.push({mes:m,con:Math.round(capital),ap:ahorro*m}); }
+  const ultimo=datos[datos.length-1];
+  const maxV=ultimo.con;
+  const step=Math.max(1,Math.ceil(meses/12));
+  const visibles=datos.filter((_,i)=>i%step===0||i===datos.length-1);
+  out.innerHTML=`
+    <div class="grid3" style="margin-bottom:1rem">
+      <div class="metric"><div class="lbl">Aportás en total</div><div class="val" style="font-size:16px">$${fmt(ultimo.ap)}</div></div>
+      <div class="metric" style="background:var(--verde-c)"><div class="lbl" style="color:var(--verde-d)">Con inversión</div><div class="val" style="font-size:16px;color:var(--verde)">$${fmt(ultimo.con)}</div></div>
+      <div class="metric" style="background:var(--verde-c)"><div class="lbl" style="color:var(--verde-d)">Ganás en intereses</div><div class="val" style="font-size:16px;color:var(--verde)">$${fmt(ultimo.con-ultimo.ap)}</div></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-bottom:8px;font-size:11px;color:var(--muted)">
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#f0efe9;border:1px solid #ccc;display:inline-block"></span>Solo aportando</span>
+      <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:var(--verde);opacity:.7;display:inline-block"></span>Con inversión</span>
+    </div>
+    <div class="sim-bars">${visibles.map(d=>`
+      <div class="sim-row">
+        <div class="sim-label">M${d.mes}</div>
+        <div class="sim-bar-wrap">
+          <div class="sim-bar-bg" style="width:${(d.ap/maxV*100).toFixed(1)}%"></div>
+          <div class="sim-bar-fg" style="width:${(d.con/maxV*100).toFixed(1)}%"></div>
+        </div>
+        <div class="sim-val">$${fmt(d.con)}</div>
+      </div>`).join("")}
+    </div>
+    <div class="alert alert-ok" style="margin-top:12px">🎉 En ${meses} meses ganás <strong>$${fmt(ultimo.con-ultimo.ap)}</strong> solo en intereses.</div>`;
+}
+
+// ── Comparativa ──
+function comparar(){
+  const monto = +document.getElementById("a2").value||500000;
+  const out = document.getElementById("comp-output");
+  out.innerHTML = instrumentos.map(inst=>{
+    const ganancia = inst.id==="dolar"?0:Math.round(monto*inst.tasa/100);
+    const total = monto+ganancia;
+    const perdInf = Math.round(monto*INFLACION/100);
+    const real = ganancia-perdInf;
+    const isVar = inst.variable;
+    return `<div class="comp-row">
+      <div class="comp-emoji">${inst.emoji}</div>
+      <div class="comp-info">
+        <div class="comp-name">${inst.nombre} <span class="badge" style="background:${nivelBg[inst.nivel]};color:${nivelTxt[inst.nivel]}">${nivelLabel[inst.nivel]}</span></div>
+        <div class="comp-sub">${inst.id==="dolar"?"Cobertura cambiaria, sin interés":isVar?`Estimado variable ~${inst.tasa}% mensual`:`Ganás $${fmt(ganancia)} en intereses`}</div>
+      </div>
+      <div class="comp-right">
+        <div class="comp-total" style="color:${inst.id==="dolar"?"#BA7517":"#1D9E75"}">${isVar?"~":""}$${fmt(total)}</div>
+        ${inst.id!=="dolar"?`<div class="comp-real" style="color:${real>=0?"#1D9E75":"#A32D2D"}">${real>=0?"✓ gana":"✗ pierde"} vs inflación: $${fmt(Math.abs(real))}</div>`:""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ── Tab switcher ──
+function showTab(id, btn){
+  document.querySelectorAll(".tab-content").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("tab-"+id).classList.add("active");
+  btn.classList.add("active");
+  if(id==="simulador") simular();
+  if(id==="comparar") comparar();
+}
+
+// ── Init ──
+renderInstrumentos();
+comparar();
+</script>
+</body>
+</html>
