@@ -232,12 +232,12 @@ footer{text-align:center;padding:1rem;font-size:11px;color:var(--muted)}
       <div>
         <label>Instrumento</label>
         <select id="sim-inst" onchange="simular()">
-          <option value="2.05">🏦 Plazo Fijo (~2.05%/mes)</option>
-          <option value="2.0" selected>💼 FCI Money Market (~2%/mes)</option>
-          <option value="2.48">📈 Plazo Fijo UVA (~2.48%/mes)</option>
-          <option value="0.58">📋 ON en USD (~0.58%/mes USD)</option>
-          <option value="3.15">📜 Bonos CER (~3.15%/mes)</option>
-          <option value="2.8">🧩 FCI Renta Fija (~2.8%/mes)</option>
+          <option value="1.56">🏦 Plazo Fijo (~1.56%/mes)</option>
+          <option value="2.3" selected>💼 FCI Money Market (~2.3%/mes)</option>
+          <option value="2.7">📈 Plazo Fijo UVA (~2.7%/mes)</option>
+          <option value="0.65">📋 ON en USD (~0.65%/mes USD)</option>
+          <option value="2.8">📜 Bonos CER (~2.8%/mes)</option>
+          <option value="2.5">🧩 FCI Renta Fija (~2.5%/mes)</option>
           <option value="3.5">🌎 CEDEARs (est. ~3.5%/mes)</option>
           <option value="5.0">🇦🇷 Acciones AR (est. ~5%/mes)</option>
         </select>
@@ -276,49 +276,49 @@ footer{text-align:center;padding:1rem;font-size:11px;color:var(--muted)}
     <div class="card-title">⚖️ Comparativa a 1 mes</div>
     <p style="font-size:12px;color:var(--muted);margin-bottom:1rem">Si invertís ese monto hoy, en 30 días tendrías...</p>
     <div id="comp-output"></div>
-    <div class="disclaimer" style="margin-top:10px">⚠️ Inflación estimada 2.4% mensual · Tasas al 16/03/2026 · Rendimientos variables son estimaciones históricas.</div>
+    <div class="disclaimer" style="margin-top:10px">⚠️ Inflación estimada 2.6% mensual · Tasas al 03/06/2026 · Rendimientos variables son estimaciones históricas.</div>
   </div>
 </div>
 
 </div><!-- /container -->
 
-<footer>Datos al 16/03/2026 · Con ❤️ para que tu plata trabaje por vos</footer>
+<footer>Datos al 03/06/2026 · Con ❤️ para que tu plata trabaje por vos</footer>
 
 <script>
-const INFLACION = 2.4;
+const INFLACION = 2.6;
 
 const instrumentos = [
-  { id:"plazo_fijo", nivel:"bajo", emoji:"🏦", nombre:"Plazo Fijo", tasa:2.05, riesgo:1, liqOk:false, liqLabel:"Baja (30 días mínimo)",
+  { id:"plazo_fijo", nivel:"bajo", emoji:"🏦", nombre:"Plazo Fijo", tasa:1.56, riesgo:1, liqOk:false, liqLabel:"Baja (30 días mínimo)",
     desc:"El clásico. Depositás en el banco y ganás interés fijo.", largo:"Es la inversión más conocida de Argentina. Depositás tu plata en el banco por 30 días (mínimo) y al vencimiento te devuelven el capital más los intereses. Podés hacerlo desde el homebanking, ¡sin ir a ningún lado!",
     pros:["Muy seguro, garantizado por el Estado hasta $25M","Sabés exactamente cuánto vas a ganar desde el día 1","Fácil de hacer desde el homebanking"],
-    cons:["No podés sacar el dinero antes de los 30 días","La tasa está levemente por debajo de la inflación","Si lo renovás automático, podés perder una tasa mejor"],
-    como:"Entrá al homebanking de tu banco → buscá 'Plazo Fijo' → elegí el monto y plazo → confirmá.", donde:"Cualquier banco (Nación, BBVA, Galicia, Santander...)", tasa_ref:"~25% TNA (2.05% mensual)", variable:false },
-  { id:"fci_mm", nivel:"bajo", emoji:"💼", nombre:"FCI Money Market", tasa:2.0, riesgo:1, liqOk:true, liqLabel:"Alta (retiro inmediato)",
+    cons:["No podés sacar el dinero antes de los 30 días","Tasa real negativa: 1.56%/mes vs inflación 2.6%/mes","Si lo renovás automático, podés perder una tasa mejor"],
+    como:"Entrá al homebanking de tu banco → buscá 'Plazo Fijo' → elegí el monto y plazo → confirmá.", donde:"Cualquier banco (Nación, BBVA, Galicia, Santander...)", tasa_ref:"~19% TNA (1.56% mensual)", variable:false },
+  { id:"fci_mm", nivel:"bajo", emoji:"💼", nombre:"FCI Money Market", tasa:2.3, riesgo:1, liqOk:true, liqLabel:"Alta (retiro inmediato)",
     desc:"Como un plazo fijo, pero podés sacar la plata cuando quieras.", largo:"Un Fondo Común de Inversión (FCI) Money Market invierte tu plata en plazos fijos y cauciones de los mejores bancos. Rinde similar al plazo fijo pero podés retirar tu dinero en el mismo día. Ideal para el dinero que necesitás tener disponible.",
     pros:["Podés retirar tu plata en el mismo día (T+0)","Rinde todos los días, incluso fines de semana","Podés entrar con muy poco dinero (desde $1.000)"],
     cons:["Rinde levemente menos que el plazo fijo","No tiene garantía del Estado (aunque es muy seguro)","Requiere abrir cuenta en una app de inversiones"],
-    como:"Descargá Mercado Pago, Naranja X, Personal Pay o Ualá → suscribite al fondo money market → transferí dinero.", donde:"Mercado Pago, Naranja X, Personal Pay, Ualá, Balanz, IOL", tasa_ref:"~24% TNA (2.0% mensual)", variable:false },
-  { id:"pf_uva", nivel:"bajo", emoji:"📈", nombre:"Plazo Fijo UVA", tasa:2.48, riesgo:1, liqOk:false, liqLabel:"Baja (90 días mínimo)",
+    como:"Descargá Mercado Pago, Naranja X, Personal Pay o Ualá → suscribite al fondo money market → transferí dinero.", donde:"Mercado Pago, Naranja X, Personal Pay, Ualá, Balanz, IOL", tasa_ref:"~28% TNA (2.3% mensual)", variable:false },
+  { id:"pf_uva", nivel:"bajo", emoji:"📈", nombre:"Plazo Fijo UVA", tasa:2.7, riesgo:1, liqOk:false, liqLabel:"Baja (90 días mínimo)",
     desc:"Se ajusta con la inflación. Tu plata no pierde valor.", largo:"El Plazo Fijo UVA ajusta el capital por inflación (CER) y además te paga una tasa extra del 1% anual. Así, si la inflación sube, tu inversión también sube. Es ideal para proteger los ahorros a mediano plazo.",
     pros:["Tu ahorro no pierde contra la inflación","Garantizado por el Estado hasta $25M","Podés precancelar después de 30 días (con menor tasa)"],
     cons:["Necesitás dejar la plata 90 días","Si la inflación baja mucho, puede rendir menos que el PF tradicional","Menos bancos lo ofrecen"],
-    como:"En el homebanking de tu banco buscá 'Plazo Fijo UVA' → elegí el monto → confirmá.", donde:"Banco Nación, Banco Ciudad, Galicia, BBVA", tasa_ref:"Inflación + 1% anual (~2.48% mensual estimado)", variable:false },
+    como:"En el homebanking de tu banco buscá 'Plazo Fijo UVA' → elegí el monto → confirmá.", donde:"Banco Nación, Banco Ciudad, Galicia, BBVA", tasa_ref:"Inflación + 1% anual (~2.7% mensual estimado)", variable:false },
   { id:"dolar", nivel:"bajo", emoji:"💵", nombre:"Dólar / Ahorro en USD", tasa:0, riesgo:2, liqOk:true, liqLabel:"Alta",
     desc:"Comprar dólares para protegerse de la devaluación.", largo:"Guardar los ahorros en dólares es la estrategia más popular en Argentina. No generás interés, pero te cubrís si el peso se devalúa. Se puede comprar dólar oficial (hasta USD 200/mes) o dólar MEP a través de una app.",
     pros:["Protección ante una posible devaluación del peso","Valor reconocido mundialmente","Podés comprar pequeñas cantidades cada mes"],
     cons:["No genera intereses (la plata no crece sola)","Actualmente el peso le está ganando al dólar","Tiene límite de compra mensual en el oficial"],
     como:"Dólar oficial: comprá hasta USD 200/mes desde tu homebanking. Dólar MEP: en apps como Balanz o IOL con tu CUIL.", donde:"Cualquier banco (oficial) o Balanz, IOL, Bull Market (MEP)", tasa_ref:"0% (cobertura de valor, no rendimiento)", variable:false },
-  { id:"on", nivel:"medio", emoji:"📋", nombre:"Obligaciones Negociables (ON)", tasa:0.58, riesgo:2, liqOk:true, liqLabel:"Media (mercado secundario)",
+  { id:"on", nivel:"medio", emoji:"📋", nombre:"Obligaciones Negociables (ON)", tasa:0.65, riesgo:2, liqOk:true, liqLabel:"Media (mercado secundario)",
     desc:"Prestás plata a una empresa grande y te pagan interés en dólares.", largo:"Las Obligaciones Negociables (ON) son bonos que emiten empresas privadas (como YPF, Pampa, Telecom) para financiarse. Vos les prestás plata y ellas te pagan un interés fijo en dólares. Son más seguras que las acciones y rinden más que el plazo fijo.",
     pros:["Rendimiento en dólares (~6-8% anual en USD)","Empresas reconocidas con baja probabilidad de default","Flujo de pagos predecible (cupones periódicos)"],
     cons:["Requiere cuenta comitente (es fácil de abrir)","El precio puede variar si necesitás vender antes del vencimiento","Monto mínimo puede ser mayor (desde ~$50.000)"],
-    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'Obligaciones Negociables' → elegí una ON de empresa conocida → comprá.", donde:"IOL invertironline, Balanz, Cocos, Criteria", tasa_ref:"~6-8% anual en USD (≈0.5-0.65% mensual en dólares)", variable:false },
-  { id:"cer", nivel:"medio", emoji:"📜", nombre:"Bonos CER / Lecaps", tasa:3.15, riesgo:3, liqOk:true, liqLabel:"Media (mercado secundario)",
+    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'Obligaciones Negociables' → elegí una ON de empresa conocida → comprá.", donde:"IOL invertironline, Balanz, Cocos, Criteria", tasa_ref:"~7-8% anual en USD (≈0.65% mensual en dólares)", variable:false },
+  { id:"cer", nivel:"medio", emoji:"📜", nombre:"Bonos CER / Lecaps", tasa:2.8, riesgo:3, liqOk:true, liqLabel:"Media (mercado secundario)",
     desc:"Bonos del Estado que ajustan por inflación y suman tasa extra.", largo:"Los bonos CER son emitidos por el Estado Nacional y ajustan su capital por inflación (CER), más una tasa fija adicional. Ideal para protegerse de la inflación con un rendimiento un poco mayor al Plazo Fijo UVA. Las Lecaps son letras del Tesoro de corto plazo con tasa fija competitiva.",
     pros:["Rendimiento real positivo sobre la inflación","Emitidos por el Estado Nacional","Liquidez en el mercado secundario"],
     cons:["Riesgo soberano (si el Estado tiene problemas, puede haber retrasos)","El precio fluctúa según expectativas de inflación","Más complejo que un plazo fijo"],
-    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'Bonos CER' o 'TZXM6' → comprá desde pesos.", donde:"IOL invertironline, Balanz, Cocos, Criteria, Bull Market", tasa_ref:"Inflación + ~9% anual extra (~3.15% mensual estimado)", variable:false },
-  { id:"fci_rf", nivel:"medio", emoji:"🧩", nombre:"FCI Renta Fija / Mixto", tasa:2.8, riesgo:3, liqOk:true, liqLabel:"Media (T+1 o T+2)",
+    como:"Abrí cuenta en IOL, Balanz o Cocos → buscá 'Bonos CER' o 'TZXM6' → comprá desde pesos.", donde:"IOL invertironline, Balanz, Cocos, Criteria, Bull Market", tasa_ref:"Inflación + ~7% anual extra (~2.8% mensual estimado)", variable:false },
+  { id:"fci_rf", nivel:"medio", emoji:"🧩", nombre:"FCI Renta Fija / Mixto", tasa:2.5, riesgo:3, liqOk:true, liqLabel:"Media (T+1 o T+2)",
     desc:"Un fondo que mezcla bonos y otros activos para ganar más.", largo:"Los FCI de Renta Fija invierten en una combinación de bonos, letras del Tesoro, obligaciones negociables y en algunos casos acciones. Es la versión 'manejada por expertos': vos ponés la plata y ellos deciden la mejor combinación. Retirás en 24-48hs.",
     pros:["Profesionales manejan la cartera por vos","Diversificación automática en muchos activos","Podés arrancar con muy poco dinero"],
     cons:["El rendimiento no está garantizado","Cobran comisión de administración anual (~1-2%)","Puede tener leve volatilidad en el valor de las cuotas"],
